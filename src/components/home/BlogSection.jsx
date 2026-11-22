@@ -70,15 +70,15 @@ const BlogCarousel = () => {
 
                     {/* Content */}
                     <div className="space-y-4">
-                      <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-gray-900 leading-tight">
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white leading-tight">
                         {blog.title}
                       </h3>
 
-                      <p className="text-sm text-gray-600 dark:text-gray-600 italic">
+                      <p className="text-sm text-gray-600 dark:text-gray-300 italic">
                         {blog.metaDescription}
                       </p>
 
-                      <div className="text-gray-700 dark:text-gray-700">
+                      <div className="text-gray-700 dark:text-gray-200">
                         <p>{blog.excerpt}</p>
                       </div>
 
