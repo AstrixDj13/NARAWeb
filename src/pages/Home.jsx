@@ -13,7 +13,6 @@ import BlogCarousel from "../components/home/BlogSection";
 import SubscribeSection from "../components/home/SubscribeSection";
 // import FestiveTeaser from "../components/home/FestiveTeaser";
 // import NewestArrivals from "../components/home/NewArrivals"; // swapped for the Black Friday section; restore after the sale
-import BlackFridaySale from "../components/home/BlackFridaySale";
 import NewsletterPopup from "../components/home/NewsletterPopup";
 import UGCSection from "../components/home/UGCSection";
 import CampaignCountdown from "../components/countdown/CampaignCountdown";
@@ -191,7 +190,7 @@ const Home = () => {
       {/*<CollectionCarousel />*/}
       {/* <FestiveTeaser /> */}
       {/* <NewestArrivals /> */}
-      <BlackFridaySale />
+      {/* Black Friday Sale now renders inside TopSection, under the banner slider */}
       <UGCSection />
       {/* <MidSection /> */}
       {/* <Spotlight /> */}

@@ -292,25 +292,8 @@ export default function Cart({ toggleCartOpen, cartOpen }) {
                     </p>
                   )*/}
 
-                  {/* Email Cart Section */}
-                  <div className="mb-4">
-                    {!isAuthenticated && showEmailInput && (
-                      <input 
-                        type="email" 
-                        placeholder="Enter your email" 
-                        value={emailInput}
-                        onChange={(e) => setEmailInput(e.target.value)}
-                        className="w-full mb-2 p-2 border border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600"
-                      />
-                    )}
-                    <button
-                      onClick={handleEmailCart}
-                      disabled={isEmailing || totalQuantityInCart === 0}
-                      className="w-full text-[#1F4A40] dark:text-white border-2 border-[#1F4A40] dark:border-gray-500 px-3 py-2 disabled:opacity-50 flex items-center justify-center gap-2"
-                    >
-                      {isEmailing ? "Sending..." : "✉️ Email My Cart"}
-                    </button>
-                  </div>
+                  {/* "Email My Cart" removed */}
+                  <p className="mb-3 text-xs font-semibold text-[#1E7B74] dark:text-green-300 text-center">₹ Cash on Delivery available at checkout</p>
 
                   {/* Checkout Buttons */}
                   <div className="flex justify-between gap-2">

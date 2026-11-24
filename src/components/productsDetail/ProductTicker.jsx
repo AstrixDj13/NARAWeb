@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import { HiOutlineShieldCheck, HiOutlineMail } from "react-icons/hi";
-import { FaTruck } from "react-icons/fa";
+import { FaTruck, FaMoneyBillWave } from "react-icons/fa";
 import { GiLion } from "react-icons/gi";
 
 const ProductTicker = ({ isHomePage = false, hasMarquee = false }) => {
@@ -41,6 +41,11 @@ const ProductTicker = ({ isHomePage = false, hasMarquee = false }) => {
             <div className="flex items-center gap-2 snap-center shrink-0">
                 <HiOutlineShieldCheck className={`text-xl md:text-2xl ${iconColor}`} />
                 <span>100% Secure Transaction</span>
+            </div>
+
+            <div className="flex items-center gap-2 snap-center shrink-0">
+                <FaMoneyBillWave className={`text-xl md:text-2xl ${iconColor}`} />
+                <span>Cash on Delivery Available</span>
             </div>
 
             <div className="flex items-center gap-2 snap-center shrink-0">

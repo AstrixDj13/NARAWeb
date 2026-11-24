@@ -3,6 +3,7 @@ import { getCollections } from "../../apis/Collections";
 import { Link } from "react-router-dom";
 import { getOptimizedImageUrl } from "../../utils/imageOptimizer";
 import { getActiveCampaigns } from "../../utils/campaignUtils";
+import BlackFridaySale from "./BlackFridaySale";
 
 const TopSection = () => {
   const [allCollections, setAllCollections] = useState([]);
@@ -324,6 +325,9 @@ const TopSection = () => {
           />
         </div>
       )}
+
+      {/* Black Friday Sale: directly under the banner slider */}
+      <BlackFridaySale />
 
       {/* Collection ticker */}
       {allCollections.length > 0 && (

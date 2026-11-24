@@ -29,7 +29,9 @@ const CollectionProductItem = ({
   collectionTitle,
   collectionId,
   stockLeft,
+  outOfStock,
 }) => {
+  const isSoldOut = !!outOfStock || ["0", "out of stock", "sold out"].includes(String(stockLeft ?? "").trim().toLowerCase());
   const offerTag = useOfferTag(productId);
   const numericProductId = productId ? decodeURIComponent(productId).split('/').pop() : '';
   const numericCollectionId = collectionId ? decodeURIComponent(collectionId).split('/').pop() : '';
@@ -103,7 +105,7 @@ const CollectionProductItem = ({
         className="flex flex-col h-full font-sans tracking-tighter w-full cursor-pointer hover:brightness-75 group relative"
         onClick={productClickHandler}
       >
-        <div className="w-full aspect-[4/5] relative">
+        <div className={`w-full aspect-[4/5] relative ${isSoldOut ? "[&_img]:grayscale [&_img]:contrast-75 [&_img]:brightness-110" : ""}`}>
           <ImageWithSkeleton img={img} name={name} />
           {offerTag && (
             <div className={`absolute top-0 left-0 text-white text-xs font-bold px-2 py-1 z-10 ${offerTag === 'B1G1' ? 'bg-green-800' : 'bg-red-600'}`}>
@@ -187,7 +189,7 @@ const CollectionProductItem = ({
               {isSale ? (
                 <>
                   <span className="line-through text-gray-400 text-xs">₹{formatToINR(price * SALE_PRICE_MULTIPLIER)}</span>
-                  <span className="font-medium">₹{formatToINR(price)}</span>
+                  <span className="font-medium text-[#E2231A]">₹{formatToINR(price)}</span>
                 </>
               ) : offerTag === "30% Off" ? (
                 <>

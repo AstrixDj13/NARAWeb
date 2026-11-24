@@ -166,7 +166,7 @@ export default function DetailSection({ title, descriptionHtml, cameFrom, produc
                   : parseFloat(currentVariant?.node.price.amount) + 200
                 ).toFixed(2)}
               </span>
-              <span>
+              <span className={isSale ? "text-[#E2231A]" : ""}>
                 {currentVariant?.node.price.currencyCode +
                   " " +
                   parseFloat(currentVariant?.node.price.amount).toFixed(2)}
@@ -206,7 +206,7 @@ export default function DetailSection({ title, descriptionHtml, cameFrom, produc
       <ul className="flex flex-col gap-2 text-sm text-gray-800 dark:text-gray-200 font-outfit">
         <li className="flex items-start gap-2"><span className="text-[#1E7B74] font-bold">✓</span> Free delivery · dispatched in 24–48 hrs, delivered in 4–5 days</li>
         <li className="flex items-start gap-2"><span className="text-[#1E7B74] font-bold">✓</span> Easy exchange within 10 days of delivery</li>
-        <li className="flex items-start gap-2"><span className="text-[#1E7B74] font-bold">✓</span> Secure payment with UPI, cards &amp; netbanking</li>
+        <li className="flex items-start gap-2"><span className="text-[#1E7B74] font-bold">✓</span> Cash on Delivery available · or pay securely with UPI, cards &amp; netbanking</li>
       </ul>
 
       <div className="mt-6 flex flex-col border-t border-gray-200 dark:border-gray-800">
@@ -270,7 +270,7 @@ export default function DetailSection({ title, descriptionHtml, cameFrom, produc
               <div className="mt-2 space-y-1">
                 <p className="font-semibold text-[#1E7B74]">Returns:</p>
                 <p>A ₹99 return fee will be deducted from your refund to cover reverse logistics.</p>
-                <p className="font-semibold">Returns and Refunds are not applicable on offer products.</p>
+                <p className="font-semibold">Returns on sale and offer products are eligible for store credit only.</p>
               </div>
 
               <div className="mt-2 space-y-1">

@@ -78,6 +78,7 @@ export default function ProductPageV2() {
 
   const variants = product?.variants?.edges || [];
   const inStockVariants = useMemo(() => variants.filter(isInStock), [product]);
+  const allSoldOut = !!product && variants.length > 0 && inStockVariants.length === 0;
   const options = useMemo(
     () => (product?.options || []).filter((o) => !SKIP_OPTIONS.has(o.name) && o.values?.length),
     [product]
@@ -258,7 +259,7 @@ export default function ProductPageV2() {
       <div className="lg:grid lg:grid-cols-12 lg:gap-10 max-w-[1400px] mx-auto lg:px-6 lg:pt-4">
         {/* Gallery */}
         <div className="lg:col-span-7">
-          <GalleryV2 images={images} title={product.title} activeIndex={variantImageIndex} />
+          <GalleryV2 images={images} title={product.title} activeIndex={variantImageIndex} soldOut={allSoldOut} />
         </div>
 
         {/* Info panel (sticky beside the photos on desktop) */}
@@ -285,12 +286,15 @@ export default function ProductPageV2() {
                 <span className="text-sm font-semibold uppercase tracking-[0.15em] text-red-600">Sold out</span>
               ) : (
                 <>
-                  <span className="text-lg font-semibold">{formatINR(price)}</span>
+                  <span className={`text-lg font-semibold ${isSale ? "text-[#E2231A]" : ""}`}>{formatINR(price)}</span>
                   <span className="text-sm text-neutral-500 line-through">{formatINR(strikePrice)}</span>
                 </>
               )}
             </div>
             <p className="text-[10px] uppercase tracking-[0.18em] text-neutral-500 mt-1">Inclusive of all taxes</p>
+            <p className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-[#1E7B74] font-outfit">
+              <span aria-hidden="true">₹</span> Cash on Delivery available
+            </p>
 
             {/* Options */}
             {options.map((opt) =>
@@ -397,7 +401,7 @@ export default function ProductPageV2() {
                 <p className={`mt-2 text-xs font-outfit ${pinResult.ok ? "text-[#1E7B74]" : "text-red-600"}`}>{pinResult.msg}</p>
               )}
               <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400 font-outfit">
-                Free shipping · Dispatched in 24–48 hrs · Easy 10-day exchange
+                Free shipping · Cash on Delivery · Dispatched in 24–48 hrs · Easy 10-day exchange
               </p>
             </div>
 
@@ -423,10 +427,11 @@ export default function ProductPageV2() {
               <Panel id="shipping" title="Shipping & exchange">
                 <ul className="list-disc pl-5 space-y-1.5">
                   <li>Free shipping across India</li>
+                  <li>Cash on Delivery available</li>
                   <li>Orders are dispatched within 24–48 hours and usually arrive in 4–5 business days</li>
                   <li>Exchange for a different size or a product of equal value within 10 days of delivery</li>
                   <li>Returns within 10 days carry a ₹99 reverse-pickup fee</li>
-                  <li>Returns and Refunds are not applicable on offer products</li>
+                  <li>Returns on sale and offer products are eligible for store credit only</li>
                   <li>Items must be unused, unwashed and have all tags attached</li>
                 </ul>
                 <Link to="/return_policies" className="inline-block mt-3 underline">Read the full policy</Link>

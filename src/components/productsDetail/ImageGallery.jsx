@@ -12,6 +12,7 @@ export default function ImageGallery({
   handleDown,
   scrollToImage,
   imageRefs,
+  soldOutClass = "", // greys the photos when the whole product is sold out
 }) {
   const containerRef = useRef(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
@@ -152,7 +153,7 @@ export default function ImageGallery({
 
   return (
     <>
-      <div className={`relative w-full ${isMobile ? "flex aspect-[4/5]" : "grid grid-cols-2 gap-4 p-2 h-max"} lg:w-[50%]`}>
+      <div className={`relative w-full ${isMobile ? "flex aspect-[4/5]" : "grid grid-cols-2 gap-4 p-2 h-max"} lg:w-[50%] ${soldOutClass}`}>
         {isMobile ? (
           renderSlider()
         ) : (

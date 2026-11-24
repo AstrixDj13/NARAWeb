@@ -293,25 +293,8 @@ export default function CartPage() {
                                         )*/}
                                         <Coupons />
 
-                                        {/* Email Cart Section */}
-                                        <div className="mt-2">
-                                            {!isAuthenticated && showEmailInput && (
-                                                <input 
-                                                    type="email" 
-                                                    placeholder="Enter your email" 
-                                                    value={emailInput}
-                                                    onChange={(e) => setEmailInput(e.target.value)}
-                                                    className="w-full mb-2 p-2 border border-gray-300 rounded dark:bg-gray-700 dark:border-gray-600 focus:outline-none focus:border-[#1F4A40]"
-                                                />
-                                            )}
-                                            <button
-                                                onClick={handleEmailCart}
-                                                disabled={isEmailing || totalQuantityInCart === 0}
-                                                className="w-full text-[#1F4A40] dark:text-white border-2 border-[#1F4A40] dark:border-gray-500 px-6 py-3 font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                                            >
-                                                {isEmailing ? "Sending..." : "✉️ Email My Cart"}
-                                            </button>
-                                        </div>
+                                        {/* "Email My Cart" removed */}
+                                        <p className="mt-3 text-xs font-semibold text-[#1E7B74] dark:text-green-300 text-center">₹ Cash on Delivery available at checkout</p>
 
                                         <div className="flex flex-col gap-4 mt-4">
                                             {/* <button

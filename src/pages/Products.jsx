@@ -102,6 +102,7 @@ const Products = () => {
                     price={product?.variants?.nodes[0]?.price?.amount}
                     name={product.title}
                     stockLeft={product?.metafield?.value || undefined}
+                    outOfStock={product.isOutOfStock || product.availableForSale === false}
                     discount={""}
                     message={""}
                     productId={product.id}

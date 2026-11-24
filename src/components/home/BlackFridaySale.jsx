@@ -9,7 +9,7 @@ import { SALE_PRICE_MULTIPLIER } from "../../hooks/useSaleProduct";
 // Prices in Shopify are already 50% off, so the struck "original" price is double.
 
 const SHOW_COUNT = 8;
-const TICKER = ["Black Friday Sale", "Flat 50% off", "Limited stock", "Free shipping across India"];
+const TICKER = ["Black Friday Sale", "Flat 50% off", "Cash on Delivery available", "Limited stock", "Free shipping across India"];
 
 const formatINR = (v) => `₹${Number(v || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
 const sized = (src, width) =>
@@ -40,7 +40,7 @@ function SaleCard({ product }) {
             sizes="(min-width: 1024px) 25vw, 62vw"
             alt={product.title}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${product.isOutOfStock ? "grayscale contrast-75 brightness-110" : ""}`}
           />
         )}
         <span className="absolute top-3 left-3 bg-[#E2231A] text-white text-[11px] font-bold tracking-[0.12em] px-2 py-1">
@@ -55,7 +55,7 @@ function SaleCard({ product }) {
       <div className="pt-3 font-outfit">
         <p className="text-sm text-white truncate">{product.title}</p>
         <p className="mt-1 flex items-baseline gap-2">
-          <span className="text-base font-semibold text-white">{formatINR(price)}</span>
+          <span className="text-base font-semibold text-[#FF3B30]">{formatINR(price)}</span>
           <span className="text-xs text-neutral-500 line-through">{formatINR(price * SALE_PRICE_MULTIPLIER)}</span>
         </p>
       </div>
@@ -86,7 +86,7 @@ export default function BlackFridaySale() {
   const tickerItems = [...TICKER, ...TICKER];
 
   return (
-    <section id="black-friday-sale" className="bg-black text-white mt-16 mb-2 overflow-hidden">
+    <section id="black-friday-sale" className="bg-black text-white mb-8 overflow-hidden">
       {/* Ticker */}
       <div className="bg-[#E2231A] py-2.5 overflow-hidden" aria-hidden="true">
         <div className="marquee-track flex w-max">
@@ -147,7 +147,7 @@ export default function BlackFridaySale() {
         </div>
 
         <p className="mt-8 font-outfit text-[11px] text-neutral-500">
-          Sale items are not eligible for returns or refunds. Prices as marked, while stocks last.
+          Returns on sale items are eligible for store credit only.
         </p>
       </div>
     </section>

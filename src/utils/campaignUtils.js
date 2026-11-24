@@ -1,5 +1,13 @@
 export const campaigns = [
     {
+        id: "cod",
+        name: "", // Showing in the countdown bar area
+        offerTag: "",
+        showOnExpiry: true, // always on
+        collectionTitle: "",
+        marqueeMessage: "Cash on Delivery now available!"
+    },
+    {
         id: "xmas",
         name: "X-Mas Sale (Flat 25% off)! LIVE NOW!",
         startDate: "2025-12-20T00:00:00+05:30",

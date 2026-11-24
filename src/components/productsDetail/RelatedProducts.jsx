@@ -120,6 +120,7 @@ const RelatedProducts = ({ collectionId, productId, product }) => {
                 productId={product.id}
                 handle={product.handle}
                 stockLeft={product?.metafield?.value}
+                outOfStock={product.isOutOfStock || product.availableForSale === false}
               />
             ))
           )}

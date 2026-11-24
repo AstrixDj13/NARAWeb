@@ -313,6 +313,12 @@ export default function ProductsDetailPage() {
             </div>
 
             <ImageGallery
+              soldOutClass={
+                (product?.variants?.edges || []).length > 0 &&
+                !(product?.variants?.edges || []).some((v) => parseInt(v?.node?.quantityAvailable, 10) > 0)
+                  ? "[&_img]:grayscale [&_img]:contrast-75 [&_img]:brightness-110"
+                  : ""
+              }
               images={product?.images?.edges}
               currentIndex={currentIndex}
               handleUp={handleUp}

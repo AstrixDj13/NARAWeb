@@ -22,7 +22,9 @@ const ProductItem = ({
   productId,
   handle,
   stockLeft,
+  outOfStock,
 }) => {
+  const isSoldOut = !!outOfStock || ["0", "out of stock", "sold out"].includes(String(stockLeft ?? "").trim().toLowerCase());
   const theme = useSelector((state) => state.app.theme);
   const offerTag = useOfferTag(productId);
   console.log("Received stockLeft:", stockLeft);
@@ -59,7 +61,7 @@ const ProductItem = ({
       state={{ imageSrc: img }}
       className="flex flex-col justify-between h-full font-antikor tracking-tighter w-full cursor-pointer hover:brightness-75 group"
     >
-      <div className="w-full aspect-[4/5] relative overflow-hidden group">
+      <div className={`w-full aspect-[4/5] relative overflow-hidden group ${isSoldOut ? "[&_img]:grayscale [&_img]:contrast-75 [&_img]:brightness-110" : ""}`}>
         <ImageWithSkeleton img={img} name={name} />
         {offerTag && (
           <div className={`absolute top-0 left-0 text-white text-xs font-bold px-2 py-1 z-10 ${offerTag === 'B1G1' ? 'bg-green-800' : 'bg-red-600'}`}>
@@ -127,7 +129,7 @@ const ProductItem = ({
             {isSale ? (
                 <>
                   <span className="line-through text-gray-400 text-xs">₹{formatToINR(price * SALE_PRICE_MULTIPLIER)}</span>
-                  <span className="font-medium">₹{formatToINR(price)}</span>
+                  <span className="font-medium text-[#E2231A]">₹{formatToINR(price)}</span>
                 </>
               ) : offerTag === "30% Off" ? (
               <>

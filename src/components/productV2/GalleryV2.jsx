@@ -16,7 +16,9 @@ const sized = (src, width) => {
  * - Tap / click any image: fullscreen viewer.
  * `activeIndex` lets the page jump to a variant's image (e.g. when a colour is picked).
  */
-export default function GalleryV2({ images = [], title = "", activeIndex = 0 }) {
+export default function GalleryV2({ images = [], title = "", activeIndex = 0, soldOut = false }) {
+  // Whole product sold out: photos shown greyed out
+  const tone = soldOut ? " grayscale contrast-75 brightness-110" : "";
   const trackRef = useRef(null);
   const [index, setIndex] = useState(0);
   const [viewerAt, setViewerAt] = useState(null);
@@ -70,7 +72,7 @@ export default function GalleryV2({ images = [], title = "", activeIndex = 0 }) 
                 srcSet={`${sized(src, 600)} 600w, ${sized(src, 900)} 900w, ${sized(src, 1200)} 1200w`}
                 sizes="100vw"
                 alt={`${title} - image ${i + 1}`}
-                className="w-full h-full object-cover"
+                className={"w-full h-full object-cover" + tone}
                 loading={i === 0 ? "eager" : "lazy"}
                 fetchpriority={i === 0 ? "high" : undefined}
                 draggable={false}
@@ -106,7 +108,7 @@ export default function GalleryV2({ images = [], title = "", activeIndex = 0 }) 
             <img
               src={sized(src, 1000)}
               alt={`${title} - image ${i + 1}`}
-              className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
+              className={"w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500" + tone}
               loading={i < 2 ? "eager" : "lazy"}
             />
           </button>

@@ -101,6 +101,7 @@ const WishlistPage = () => {
                   price={price}
                   handle={product.handle}
                   stockLeft={product.metafield?.value}
+                  outOfStock={product.isOutOfStock || product.availableForSale === false}
                 />
               );
             })}

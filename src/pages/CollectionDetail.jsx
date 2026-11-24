@@ -98,6 +98,7 @@ export default function CollectionDetail() {
                   price={product.price}
                   name={product.title}
                   stockLeft={product.stockLeft}
+                  outOfStock={product.isOutOfStock}
                   productId={product.productId}
                   handle={product.handle}
                   cameFromLink={`/collection?id=${query.get("id")}`}

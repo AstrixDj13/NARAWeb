@@ -85,7 +85,7 @@ const ProductCard = ({ product, className, forceFullHeight }) => {
             onMouseLeave={() => setIsHovered(false)}
         >
             <Link to={link} state={{ imageSrc: currentImage }}>
-                <div className="w-full bg-gray-200 min-h-[350px] relative overflow-hidden rounded-lg aspect-[3/4]">
+                <div className={`w-full bg-gray-200 min-h-[350px] relative overflow-hidden rounded-lg aspect-[3/4] ${product.isOutOfStock || product.availableForSale === false ? "[&_img]:grayscale [&_img]:contrast-75 [&_img]:brightness-110 [&_video]:grayscale" : ""}`}>
                     {isVideo ? (
                         <div className="w-full h-full object-center object-cover">
                             <VideoLazy
@@ -145,7 +145,7 @@ const ProductCard = ({ product, className, forceFullHeight }) => {
                         {(isSale || offerTag === "30% Off") && originalPriceStr ? (
                             <span className="flex items-center justify-center gap-1">
                                 <span className="line-through text-gray-400 text-xs font-normal">{originalPriceStr}</span>
-                                <span>{activePriceStr}</span>
+                                <span className={isSale ? "text-[#E2231A]" : ""}>{activePriceStr}</span>
                             </span>
                         ) : (
                             activePriceStr
