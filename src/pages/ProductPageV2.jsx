@@ -11,6 +11,7 @@ import ReviewSection from "../components/productsDetail/ReviewSection";
 import { SHOW_REVIEWS } from "../utils/featureFlags";
 import { useSaleProduct, SALE_PRICE_MULTIPLIER } from "../hooks/useSaleProduct";
 import GalleryV2 from "../components/productV2/GalleryV2";
+import ProductVideoPopup from "../components/productsDetail/ProductVideoPopup";
 import { getProductById, getProductByHandle } from "../apis/Products";
 import { fetchCollectionProducts } from "../apis/getAllProducts";
 import { useEventTracker, useProductScrollTracker } from "../hooks/EventTracker";
@@ -486,6 +487,9 @@ export default function ProductPageV2() {
           <ReviewSection productId={product.id} hideWhenEmpty />
         </div>
       )}
+
+      {/* Try-on video from YouTube, when this product has one (utils/tryOnVideos.js) */}
+      <ProductVideoPopup handle={product.handle || params.handle} />
 
       <div className="mt-12">
         <FooterSection />

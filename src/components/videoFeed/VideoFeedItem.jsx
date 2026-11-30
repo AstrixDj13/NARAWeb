@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { HiArrowRight } from "react-icons/hi";
 
 /**
  * One full-screen reel. The YouTube player (heavy: ~1 MB+ per embed) is only created when
  * this reel is on screen or one screen away; otherwise a lightweight thumbnail is shown.
  * Players far from view are removed again, which also stops them playing in the background.
  */
-const VideoFeedItem = ({ videoId, rootRef }) => {
+const VideoFeedItem = ({ videoId, productHandle, productLabel, rootRef }) => {
   const boxRef = useRef(null);
   const [near, setNear] = useState(false);
 
@@ -46,6 +48,17 @@ const VideoFeedItem = ({ videoId, rootRef }) => {
           loading="lazy"
           className="w-full h-full max-w-[500px] object-contain opacity-60"
         />
+      )}
+
+      {/* Link to the product shown in this try-on */}
+      {productHandle && (
+        <Link
+          to={`/products/${productHandle}`}
+          className="absolute bottom-20 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 bg-white text-black pl-4 pr-3 py-2.5 rounded-full shadow-lg text-sm font-semibold whitespace-nowrap max-w-[90%] hover:bg-neutral-200 transition-colors"
+        >
+          <span className="truncate">Shop {productLabel}</span>
+          <HiArrowRight className="shrink-0" />
+        </Link>
       )}
     </div>
   );

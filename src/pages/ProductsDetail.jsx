@@ -395,7 +395,7 @@ export default function ProductsDetailPage() {
       <FooterSection />
       {/* Space so the fixed mobile buy bar never covers the footer */}
       <div className="h-20 md:hidden" aria-hidden="true" />
-      <ProductVideoPopup productTitle={product.title} />
+      <ProductVideoPopup handle={product.handle || params.handle} />
 
       {/* Sticky Back to Top Button (Mobile Only) */}
       {showBackToTop && (
