@@ -28,7 +28,8 @@ const TopSection = () => {
     "Saaz",
     "BUY 1 GET 1 FREE",
     "New Arrivals",
-    "BLACK FRIDAY SALE"
+    "BLACK FRIDAY SALE",
+    "SEASON CLEARANCE SALE"
   ];
 
   const fetchCollections = async () => {
@@ -326,7 +327,7 @@ const TopSection = () => {
         </div>
       )}
 
-      {/* Black Friday Sale: directly under the banner slider */}
+      {/* Season Clearance Sale: directly under the banner slider */}
       <BlackFridaySale />
 
       {/* Collection ticker */}

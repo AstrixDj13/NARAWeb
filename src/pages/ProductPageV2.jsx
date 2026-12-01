@@ -182,7 +182,7 @@ export default function ProductPageV2() {
 
   const price = parseFloat(currentVariant?.node?.price?.amount || product?.priceRange?.minVariantPrice?.amount || 0);
   const isSale = useSaleProduct(product?.id);
-  // Black Friday products are already 50% off, so the struck price is double; everything else keeps price + ₹200
+  // Season Clearance Sale products are already 50% off, so the struck price is double; everything else keeps price + ₹200
   const strikePrice = isSale ? price * SALE_PRICE_MULTIPLIER : price + 200;
   const isWishlisted = product?.id ? wishlist.includes(product.id) : false;
 

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { getCollectionById } from '../apis/Collections';
 import { SALE_COLLECTION_ID } from '../utils/collectionLinks';
 
-// Products in the BLACK FRIDAY SALE collection are already priced at 50% off in Shopify,
+// Products in the SEASON CLEARANCE SALE collection are already priced at 50% off in Shopify,
 // so the struck-through "original" price shown next to them is double the current price.
 export const SALE_PRICE_MULTIPLIER = 2;
 
@@ -19,7 +19,7 @@ const fetchSaleProductIds = async () => {
     }
 };
 
-/** True when the product (Shopify product gid) is in the BLACK FRIDAY SALE collection. */
+/** True when the product (Shopify product gid) is in the SEASON CLEARANCE SALE collection. */
 export const useSaleProduct = (productId) => {
     const [isSale, setIsSale] = useState(false);
 

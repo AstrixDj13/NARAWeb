@@ -5,11 +5,11 @@ import { SALE_COLLECTION_ID, SALE_URL } from "../../utils/collectionLinks";
 import { fetchCollectionProducts } from "../../apis/getAllProducts";
 import { SALE_PRICE_MULTIPLIER } from "../../hooks/useSaleProduct";
 
-// Home page section for the BLACK FRIDAY SALE collection (replaces "Newest Arrivals" while the sale runs).
+// Home page section for the SEASON CLEARANCE SALE collection (formerly "BLACK FRIDAY SALE") (replaces "Newest Arrivals" while the sale runs).
 // Prices in Shopify are already 50% off, so the struck "original" price is double.
 
 const SHOW_COUNT = 8;
-const TICKER = ["Black Friday Sale", "Flat 50% off", "Cash on Delivery available", "Limited stock", "Free shipping across India"];
+const TICKER = ["Season Clearance Sale", "Flat 50% off", "Cash on Delivery available", "Limited stock", "Free shipping across India"];
 
 const formatINR = (v) => `₹${Number(v || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
 const sized = (src, width) =>
@@ -86,7 +86,7 @@ export default function BlackFridaySale() {
   const tickerItems = [...TICKER, ...TICKER];
 
   return (
-    <section id="black-friday-sale" className="bg-black text-white mb-8 overflow-hidden">
+    <section id="season-clearance-sale" className="bg-black text-white mb-8 overflow-hidden">
       {/* Ticker */}
       <div className="bg-[#E2231A] py-2.5 overflow-hidden" aria-hidden="true">
         <div className="marquee-track flex w-max">
@@ -108,7 +108,7 @@ export default function BlackFridaySale() {
           <div>
             <p className="font-outfit text-[11px] uppercase tracking-[0.3em] text-neutral-400">Limited time only</p>
             <h2 className="mt-3 font-extrabold uppercase leading-[0.9] tracking-tight text-[13vw] md:text-7xl lg:text-8xl">
-              Black Friday
+              Season Clearance
               <span className="block text-[#E2231A]">Sale</span>
             </h2>
             <p className="mt-4 font-outfit text-sm md:text-base text-neutral-300">
