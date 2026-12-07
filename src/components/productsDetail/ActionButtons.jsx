@@ -212,13 +212,6 @@ export default function ActionButtons({ inline = false, productId, productTitle,
         toast.error("Unable to get checkout URL. Please try again.");
         return;
       }
-      trackEvent('InitiateCheckout', {
-        variant_id: variantId,
-        content_ids: [variantId],
-        value: numPrice,
-        currency: "INR",
-        num_items: 1
-      });
       await openMagicCheckoutForBuyNow(cart, checkoutUrl, {});
     } catch (error) {
       console.error(error);
@@ -273,15 +266,6 @@ export default function ActionButtons({ inline = false, productId, productTitle,
         toast.error("Unable to get checkout URL. Please try again.");
         return;
       }
-      const rawPrice = currentVariant?.node?.price?.amount;
-      const numPrice = rawPrice ? parseFloat(String(rawPrice).replace(/[^0-9.]/g, '')) : 0;
-      trackEvent('InitiateCheckout', {
-        variant_id: variantId,
-        content_ids: [variantId],
-        value: numPrice,
-        currency: "INR",
-        num_items: 1
-      });
       await openMagicCheckoutForBuyNow(cart, checkoutUrl, customerInfo);
     } catch (error) {
       console.error(error);

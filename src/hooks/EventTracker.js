@@ -143,6 +143,27 @@ const getMetaCookies = () => {
     return { fbp, fbc };
 };
 
+// Export attribution attributes so Shopify / Magic Checkout orders preserve session & UTMs for webhook Purchase tracking
+export const getAttributionAttributes = () => {
+    if (typeof window === 'undefined') return {};
+    const utmData = getSessionUTM();
+    const { fbp, fbc } = getMetaCookies();
+    const raw = {
+        _analytics_session_id: getSessionId(),
+        _analytics_anonymous_id: getAnonymousId(),
+        _analytics_fbp: fbp || '',
+        _analytics_fbc: fbc || '',
+        _analytics_utm_source: utmData.utm_source || '',
+        _analytics_utm_medium: utmData.utm_medium || '',
+        _analytics_utm_campaign: utmData.utm_campaign || '',
+        _analytics_utm_content: utmData.utm_content || '',
+        _analytics_utm_term: utmData.utm_term || '',
+    };
+    return Object.fromEntries(
+        Object.entries(raw).filter(([, val]) => val !== '' && val !== undefined && val !== null)
+    );
+};
+
 
 // Geography caching to avoid redundant API calls
 let geoDataCache = null;

@@ -1,7 +1,8 @@
 import { toast } from "react-toastify";
-import { trackEvent } from "../hooks/EventTracker";
+import { trackEvent, getAttributionAttributes } from "../hooks/EventTracker";
 
 const MAGIC_SCRIPT_SRC = "https://checkout.razorpay.com/v1/magic-checkout.js";
+let isMagicCheckoutOpening = false;
 export const LAST_ORDER_KEY = "nara_last_order";
 
 /**
@@ -70,6 +71,7 @@ export const formatCartForMagicCheckout = (cartId, productsInCart, totalQuantity
 
   return {
     token,
+    attributes: getAttributionAttributes(),
     item_count: totalQuantity || items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0),
     items
   };
@@ -134,6 +136,12 @@ export const initiateMagicCheckout = async ({
   onSuccess = () => {},
   onError = () => {}
 }) => {
+  if (isMagicCheckoutOpening) {
+    console.log("Magic Checkout is already opening; ignoring duplicate click.");
+    return;
+  }
+  isMagicCheckoutOpening = true;
+
   try {
     // 1. Ensure Razorpay script is loaded
     const scriptLoaded = await loadRazorpayScript();
@@ -261,7 +269,9 @@ export const initiateMagicCheckout = async ({
           if (localStorage.getItem("cartId") === cartId) localStorage.removeItem("cartId");
         } catch (e) { /* ignore */ }
 
-        trackEvent("Purchase", {
+        // Track browser-side payment capture without emitting a duplicate Purchase event
+        // (the Shopify order webhook is the single source of truth for Purchase + Meta CAPI).
+        trackEvent("payment_captured", {
           order_id: paymentResponse.razorpay_order_id,
           payment_id: paymentResponse.razorpay_payment_id,
           value: totalCartValue,
@@ -339,6 +349,8 @@ export const initiateMagicCheckout = async ({
       toast.error(err.message || "Failed to start checkout");
       onError(err);
     }
+  } finally {
+    isMagicCheckoutOpening = false;
   }
 };
 

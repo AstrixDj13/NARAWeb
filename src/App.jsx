@@ -75,15 +75,15 @@ function App() {
       if (error?.message?.includes("GraphQL error(s)")) {
         toast.error("Something went wrong");
       } else if (error?.message === "Thank You for shopping with us!") {
-        const total = (productsInCart || []).reduce((sum, edge) => {
-          const price = parseFloat(edge?.node?.merchandise?.price?.amount || 0);
-          const qty = edge?.node?.quantity || 1;
-          return sum + price * qty;
-        }, 0);
-        fbq('track', 'Purchase', {
-          value: total,
-          currency: 'INR'
-        });
+        // Authoritative Purchase is tracked server-side by the Shopify order webhook
+
+
+
+
+
+
+
+
         localStorage.removeItem("cartId");
         dispatch(deleteCart());
         toast.info(error?.message);
@@ -124,6 +124,7 @@ function App() {
           console.error("Failed to fetch user details", err);
           localStorage.removeItem("user_id");
         });
+
     }
 
     const cartId = localStorage.getItem("cartId");
